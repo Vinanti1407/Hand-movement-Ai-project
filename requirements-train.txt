@@ -1,0 +1,4 @@
+# Additional dependencies for training the character recognizer.
+# Install with: pip install -r requirements-train.txt
+-r requirements.txt
+tensorflow-datasets>=4.9.0
