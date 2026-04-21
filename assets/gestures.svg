@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" width="640" height="160">
+  <style>
+    .title { font: 600 14px sans-serif; fill: #111; }
+    .sub   { font: 12px sans-serif; fill: #555; }
+    .box   { fill: #f5f7fa; stroke: #d0d7de; stroke-width: 1; rx: 8; }
+    .finger{ fill: #ffcc88; stroke: #b26a1f; stroke-width: 1.5; }
+    .palm  { fill: #ffcc88; stroke: #b26a1f; stroke-width: 1.5; }
+  </style>
+  <g>
+    <rect class="box" x="10" y="10" width="140" height="140" rx="8"/>
+    <rect class="palm" x="60" y="90" width="40" height="50" rx="10"/>
+    <rect class="finger" x="75" y="30" width="10" height="65" rx="5"/>
+    <text class="title" x="80" y="24" text-anchor="middle">DRAW</text>
+    <text class="sub" x="80" y="155" text-anchor="middle">index only</text>
+  </g>
+  <g transform="translate(160,0)">
+    <rect class="box" x="10" y="10" width="140" height="140" rx="8"/>
+    <rect class="palm" x="60" y="90" width="40" height="50" rx="10"/>
+    <rect class="finger" x="70" y="30" width="10" height="65" rx="5"/>
+    <rect class="finger" x="82" y="30" width="10" height="65" rx="5"/>
+    <text class="title" x="80" y="24" text-anchor="middle">HOVER</text>
+    <text class="sub" x="80" y="155" text-anchor="middle">index + middle</text>
+  </g>
+  <g transform="translate(320,0)">
+    <rect class="box" x="10" y="10" width="140" height="140" rx="8"/>
+    <rect class="palm" x="60" y="90" width="40" height="50" rx="10"/>
+    <rect class="finger" x="60" y="30" width="8" height="65" rx="4"/>
+    <rect class="finger" x="72" y="30" width="8" height="65" rx="4"/>
+    <rect class="finger" x="84" y="30" width="8" height="65" rx="4"/>
+    <rect class="finger" x="96" y="30" width="8" height="65" rx="4"/>
+    <text class="title" x="80" y="24" text-anchor="middle">CLEAR</text>
+    <text class="sub" x="80" y="155" text-anchor="middle">open palm</text>
+  </g>
+  <g transform="translate(480,0)">
+    <rect class="box" x="10" y="10" width="140" height="140" rx="8"/>
+    <rect class="palm" x="60" y="90" width="40" height="50" rx="10"/>
+    <text class="title" x="80" y="24" text-anchor="middle">IDLE</text>
+    <text class="sub" x="80" y="155" text-anchor="middle">closed fist</text>
+  </g>
+</svg>

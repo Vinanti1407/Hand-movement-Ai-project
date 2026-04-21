@@ -1,0 +1,29 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.env
+.DS_Store
+.idea/
+.vscode/
+
+# Trained model artifacts (regenerate via scripts/train_emnist.py)
+models/*.keras
+models/*.h5
+models/*.tflite
+
+# Datasets / caches
+data/
+*.npz
+*.zip
+.tensorflow_datasets/
+
+# Streamlit cache
+.streamlit/
+
+# Recordings / screenshots
+recordings/
+*.mp4
+*.webp
