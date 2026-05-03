@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nova – AI Desktop Companion</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            nova: {
+              bg: '#0a0e1a',
+              card: '#131929',
+              accent: '#6366f1',
+              glow: '#818cf8',
+              text: '#e2e8f0',
+              muted: '#64748b',
+              success: '#10b981',
+              warning: '#f59e0b',
+              danger: '#ef4444',
+            }
+          },
+          animation: {
+            'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
+            'voice-wave': 'voice-wave 1.5s ease-in-out infinite',
+          },
+          keyframes: {
+            'pulse-glow': {
+              '0%, 100%': { boxShadow: '0 0 20px rgba(99, 102, 241, 0.3)' },
+              '50%': { boxShadow: '0 0 40px rgba(99, 102, 241, 0.6)' },
+            },
+            'voice-wave': {
+              '0%, 100%': { transform: 'scaleY(1)' },
+              '50%': { transform: 'scaleY(2)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: #131929; }
+    ::-webkit-scrollbar-thumb { background: #6366f1; border-radius: 2px; }
+    
+    /* Title bar drag */
+    .titlebar { -webkit-app-region: drag; }
+    .titlebar button { -webkit-app-region: no-drag; }
+    
+    /* Voice wave animation */
+    .voice-bar {
+      animation: voice-wave 1.5s ease-in-out infinite;
+    }
+    .voice-bar:nth-child(2) { animation-delay: 0.1s; }
+    .voice-bar:nth-child(3) { animation-delay: 0.2s; }
+    .voice-bar:nth-child(4) { animation-delay: 0.3s; }
+    .voice-bar:nth-child(5) { animation-delay: 0.4s; }
+  </style>
+</head>
+<body class="bg-nova-bg text-nova-text overflow-hidden select-none">
+  
+  <!-- Title Bar -->
+  <div class="titlebar flex items-center justify-between px-4 py-2 bg-nova-card border-b border-white/5">
+    <div class="flex items-center gap-2">
+      <div class="w-3 h-3 rounded-full bg-nova-accent animate-pulse-glow"></div>
+      <span class="text-sm font-semibold tracking-wider text-nova-glow">NOVA</span>
+      <span class="text-xs text-nova-muted">v1.0</span>
+    </div>
+    <div class="flex items-center gap-1">
+      <button onclick="minimizeWindow()" class="w-7 h-7 rounded hover:bg-white/10 flex items-center justify-center transition-colors">
+        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="2" d="M20 12H4"/></svg>
+      </button>
+      <button onclick="maximizeWindow()" class="w-7 h-7 rounded hover:bg-white/10 flex items-center justify-center transition-colors">
+        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" stroke-width="2"/></svg>
+      </button>
+      <button onclick="closeWindow()" class="w-7 h-7 rounded hover:bg-red-500/20 flex items-center justify-center transition-colors">
+        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="h-[calc(100vh-40px)] overflow-y-auto p-4 space-y-4">
+    
+    <!-- Voice Input Section -->
+    <div class="bg-nova-card rounded-2xl p-5 border border-white/5">
+      <div class="text-center space-y-3">
+        <h2 class="text-lg font-bold text-nova-glow">Nova Assistant</h2>
+        <p class="text-xs text-nova-muted">Your Multilingual AI Desktop Companion</p>
+        
+        <!-- Voice Button -->
+        <button id="voiceBtn" onclick="toggleVoice()" 
+          class="mx-auto w-16 h-16 rounded-full bg-gradient-to-br from-nova-accent to-purple-600 flex items-center justify-center shadow-lg hover:scale-105 transition-transform">
+          <svg id="micIcon" class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4M12 1a3 3 0 00-3 3v7a3 3 0 006 0V4a3 3 0 00-3-3z"/>
+          </svg>
+        </button>
+
+        <!-- Voice Waves (shown when listening) -->
+        <div id="voiceWaves" class="hidden flex items-center justify-center gap-1 h-8">
+          <div class="voice-bar w-1 h-4 bg-nova-accent rounded-full"></div>
+          <div class="voice-bar w-1 h-4 bg-nova-accent rounded-full"></div>
+          <div class="voice-bar w-1 h-4 bg-nova-accent rounded-full"></div>
+          <div class="voice-bar w-1 h-4 bg-nova-accent rounded-full"></div>
+          <div class="voice-bar w-1 h-4 bg-nova-accent rounded-full"></div>
+        </div>
+
+        <!-- Language Selector -->
+        <div class="flex items-center justify-center gap-2">
+          <button onclick="setLanguage('en')" class="lang-btn px-3 py-1 rounded-full text-xs bg-nova-accent/20 text-nova-glow border border-nova-accent/30" data-lang="en">English</button>
+          <button onclick="setLanguage('hi')" class="lang-btn px-3 py-1 rounded-full text-xs bg-white/5 text-nova-muted border border-white/10" data-lang="hi">हिंदी</button>
+          <button onclick="setLanguage('mr')" class="lang-btn px-3 py-1 rounded-full text-xs bg-white/5 text-nova-muted border border-white/10" data-lang="mr">मराठी</button>
+        </div>
+
+        <!-- Text Input -->
+        <div class="flex gap-2">
+          <input id="textInput" type="text" placeholder="Type a command..." 
+            class="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-nova-accent/50 placeholder-nova-muted"
+            onkeydown="if(event.key==='Enter')sendCommand()">
+          <button onclick="sendCommand()" class="px-4 py-2 bg-nova-accent rounded-xl text-white text-sm font-medium hover:bg-nova-accent/80 transition-colors">
+            Send
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Response Area -->
+    <div id="responseArea" class="hidden bg-nova-card rounded-2xl p-4 border border-white/5">
+      <div class="flex items-start gap-3">
+        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-nova-accent to-purple-600 flex items-center justify-center flex-shrink-0">
+          <span class="text-xs font-bold text-white">N</span>
+        </div>
+        <div class="flex-1">
+          <p id="responseText" class="text-sm leading-relaxed"></p>
+          <span id="responseLang" class="text-xs text-nova-muted mt-1 block"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="flex gap-1 bg-nova-card rounded-xl p-1 border border-white/5">
+      <button onclick="switchTab('dashboard')" class="tab-btn flex-1 px-3 py-2 rounded-lg text-xs font-medium bg-nova-accent/20 text-nova-glow" data-tab="dashboard">Dashboard</button>
+      <button onclick="switchTab('tasks')" class="tab-btn flex-1 px-3 py-2 rounded-lg text-xs font-medium text-nova-muted hover:bg-white/5" data-tab="tasks">Tasks</button>
+      <button onclick="switchTab('reminders')" class="tab-btn flex-1 px-3 py-2 rounded-lg text-xs font-medium text-nova-muted hover:bg-white/5" data-tab="reminders">Reminders</button>
+      <button onclick="switchTab('activity')" class="tab-btn flex-1 px-3 py-2 rounded-lg text-xs font-medium text-nova-muted hover:bg-white/5" data-tab="activity">Activity</button>
+    </div>
+
+    <!-- Dashboard Tab -->
+    <div id="tab-dashboard" class="tab-content space-y-3">
+      <!-- System Info -->
+      <div class="bg-nova-card rounded-2xl p-4 border border-white/5">
+        <h3 class="text-sm font-semibold mb-3 text-nova-glow">System Info</h3>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-white/5 rounded-xl p-3">
+            <p class="text-xs text-nova-muted">CPU</p>
+            <p id="cpuUsage" class="text-lg font-bold text-nova-accent">--%</p>
+          </div>
+          <div class="bg-white/5 rounded-xl p-3">
+            <p class="text-xs text-nova-muted">Memory</p>
+            <p id="memUsage" class="text-lg font-bold text-nova-accent">--%</p>
+          </div>
+          <div class="bg-white/5 rounded-xl p-3">
+            <p class="text-xs text-nova-muted">Disk</p>
+            <p id="diskUsage" class="text-lg font-bold text-nova-accent">--%</p>
+          </div>
+          <div class="bg-white/5 rounded-xl p-3">
+            <p class="text-xs text-nova-muted">OS</p>
+            <p id="osInfo" class="text-lg font-bold text-nova-accent text-xs">--</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Predictions -->
+      <div class="bg-nova-card rounded-2xl p-4 border border-white/5">
+        <h3 class="text-sm font-semibold mb-3 text-nova-glow">Suggestions</h3>
+        <div id="suggestionsArea" class="space-y-2">
+          <p class="text-xs text-nova-muted">No suggestions yet. Use Nova more to get personalized suggestions!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tasks Tab -->
+    <div id="tab-tasks" class="tab-content hidden space-y-3">
+      <div class="bg-nova-card rounded-2xl p-4 border border-white/5">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-semibold text-nova-glow">Tasks</h3>
+          <button onclick="showAddTask()" class="text-xs px-3 py-1 bg-nova-accent/20 text-nova-glow rounded-lg hover:bg-nova-accent/30">+ Add</button>
+        </div>
+        <div id="tasksList" class="space-y-2">
+          <p class="text-xs text-nova-muted">No tasks yet. Say "Nova add task..." to create one.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reminders Tab -->
+    <div id="tab-reminders" class="tab-content hidden space-y-3">
+      <div class="bg-nova-card rounded-2xl p-4 border border-white/5">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-semibold text-nova-glow">Reminders</h3>
+          <button onclick="showAddReminder()" class="text-xs px-3 py-1 bg-nova-accent/20 text-nova-glow rounded-lg hover:bg-nova-accent/30">+ Add</button>
+        </div>
+        <div id="remindersList" class="space-y-2">
+          <p class="text-xs text-nova-muted">No reminders set. Say "Nova remind me to..."</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Activity Tab -->
+    <div id="tab-activity" class="tab-content hidden space-y-3">
+      <div class="bg-nova-card rounded-2xl p-4 border border-white/5">
+        <h3 class="text-sm font-semibold mb-3 text-nova-glow">Activity Log</h3>
+        <div id="activityList" class="space-y-2 max-h-64 overflow-y-auto">
+          <p class="text-xs text-nova-muted">No activity yet. Start using Nova!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
